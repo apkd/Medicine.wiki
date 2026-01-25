@@ -8,7 +8,7 @@ This page covers:
 
 All of these are implemented as value-type enumerables and are designed to be used directly in a `foreach`, or in ZLinq queries.
 
-## Quick Start
+## Quick start
 
 ```csharp
 using Medicine;
@@ -33,7 +33,7 @@ public sealed class Example : MonoBehaviour
 }
 ```
 
-## Why This Exists
+## Why this exists
 
 Unity has two common patterns:
 
@@ -54,7 +54,7 @@ GetComponentsInChildren(includeInactive: false, result: tmp);
 
 Medicine wraps pattern (2) using an internal pooled list, and exposes it as a simple `foreach`-friendly enumerable.
 
-## API Reference
+## API reference
 
 ### `gameObject.EnumerateComponents<T>()`
 
@@ -126,7 +126,7 @@ public static class SceneExample
 - If `includeInactive` is `false`, it skips roots where `root.activeInHierarchy` is `false` before searching that root’s subtree.
 - Don't mutate the object hierarchy during iteration.
 
-## Type Support (Components, Interfaces, Base Types)
+## Type support (components, interfaces, base Types)
 
 All enumeration APIs are declared as `where T : class` (not `where T : Component`), which is intentional:
 
@@ -136,7 +136,7 @@ All enumeration APIs are declared as `where T : class` (not `where T : Component
 
 If Unity can satisfy the generic `GetComponentsX<T>(..., List<T>)` call for your `T`, Medicine can enumerate it.
 
-## Lifetime & Disposal
+## Lifetime and disposal
 
 These enumerables are allocation-free by using pooled lists internally.
 
@@ -165,7 +165,7 @@ finally
 }
 ```
 
-## Practical Guidance
+## Practical guidance
 
 - Prefer these APIs when you’re going to *iterate* results. They are a drop-in replacement for patterns like:
   - `foreach (var x in GetComponentsInChildren<T>())` (allocates an array)
@@ -173,7 +173,7 @@ finally
 - If you simply want an array, just use the good old `GetComponentsX<T>(...)` variants.
 - See [PooledList.md](PooledList.md) for more details about the pooled list implementation.
 
-## ZLinq Integration (Optional)
+## ZLinq integration (optional)
 
 If your project has ZLinq installed, the returned enumerables also expose `AsValueEnumerable()` so you can chain ZLinq operators without allocations:
 

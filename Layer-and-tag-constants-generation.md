@@ -27,7 +27,7 @@ public sealed class Example : MonoBehaviour
         gameObject.layer = (int)Constants.Layer.Default;
 
         // layer masks (bit masks)
-        var groundMask = (uint)Constants.LayerMask.Ground;
+        var groundMask = Constants.LayerMask.Ground | Constants.LayerMask.Terrain;
 
         // tags
         if (gameObject.CompareTag(Constants.Tag.Player))

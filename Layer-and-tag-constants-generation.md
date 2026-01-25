@@ -1,9 +1,9 @@
-`[assembly: Medicine.GenerateUnityConstants]` enables a source generator that reads your Unity project settings and emits a strongly-typed `Medicine.Constants` API for:
+`[assembly: Medicine.GenerateUnityConstants]` enables a source generator that reads your Unity project settings and emits a strongly-typed `Constants` class with:
 
 - Tags (`Constants.Tag`)
 - Layers (`Constants.Layer`)
 - Layer masks (`Constants.LayerMask`)
-- Convenience extensions for `CompareTag` and tag handles (`ConstantsExtensions`)
+- Convenience extensions for `CompareTag` and tag handles
 
 # Quick Start
 

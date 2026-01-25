@@ -5,7 +5,7 @@
 - Layer masks (`Constants.LayerMask`)
 - Convenience extensions for `CompareTag` and tag handles
 
-# Quick Start
+# Quick start
 
 1) Define the assembly attribute anywhere in your assembly:
 
@@ -39,7 +39,7 @@ public sealed class Example : MonoBehaviour
 }
 ```
 
-# What Gets Generated
+# What gets generated
 
 When the generator runs, it emits `Medicine.Constants.g.cs` containing:
 
@@ -119,7 +119,7 @@ This keeps your code:
 - IDE-friendly (autocomplete instead of string literals)
 - Compatible with Unity’s fast tag handle path
 
-# Extending the Generated API
+# Extending the generated class
 
 The generated `Medicine.Constants` class is `partial` and lives in your assembly, so you can extend it with your own constants:
 

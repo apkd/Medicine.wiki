@@ -1,5 +1,3 @@
-# Lazy init
-
 Medicine provides two lightweight, allocation-friendly lazy wrappers:
 
 - `LazyRef<T>` for reference types (`where T : class`)

@@ -19,9 +19,6 @@
 3) Use the generated types:
 
 ```csharp
-using Medicine;
-using UnityEngine;
-
 public sealed class Example : MonoBehaviour
 {
     void Awake()
@@ -124,11 +121,12 @@ This keeps your code:
 The generated `Medicine.Constants` class is `partial` and lives in your assembly, so you can extend it with your own constants:
 
 ```csharp
-namespace Medicine;
-
-public static partial class Constants
+namespace Medicine
 {
-    public const int MaxPlayers = 4;
+    public static partial class Constants
+    {
+        public const int MaxPlayers = 4;
+    }
 }
 ```
 

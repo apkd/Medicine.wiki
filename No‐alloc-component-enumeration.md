@@ -54,11 +54,6 @@ GetComponentsInChildren(includeInactive: false, result: tmp);
 
 Medicine wraps pattern (2) using an internal pooled list, and exposes it as a simple `foreach`-friendly enumerable.
 
-Under the hood, the main APIs are implemented in:
-- `Packages/Medicine/Medicine.Runtime/Utility/MedicineExtensions.cs`
-- `Packages/Medicine/Medicine.Runtime/Enumerators/ComponentsEnumerable.cs`
-- `Packages/Medicine/Medicine.Runtime/Enumerators/ComponentsInSceneEnumerable.cs`
-
 ## API Reference
 
 ### `gameObject.EnumerateComponents<T>()`

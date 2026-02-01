@@ -171,7 +171,7 @@ finally
   - `foreach (var x in GetComponentsInChildren<T>())` (allocates an array)
   - `var list = new List<T>(); GetComponentsInChildren(..., list); foreach (...) ...` (manual list management)
 - If you simply want an array, just use the good old `GetComponentsX<T>(...)` variants.
-- See [PooledList.md](PooledList.md) for more details about the pooled list implementation.
+- See [Pooled lists](../Pooled-lists) for more details about the pooled list implementation.
 
 ## ZLinq integration (optional)
 

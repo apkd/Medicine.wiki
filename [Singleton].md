@@ -1,15 +1,15 @@
 The `[Singleton]` attribute generates fast access to the active instance of your MonoBehaviour/ScriptableObject.
 
 Usage API:
-- `T.Instance` (generated on the singleton type)
+- `T.Instance` (static property generated on the singleton type)
 - `Find.Singleton<T>()` (generic access, useful for interfaces and generics)
 - `Find.Singleton(Type type)` (untyped access for editor tooling)
 - `Find.AllActiveSingletons()` (enumerate all currently registered singletons)
 
 Related:
-- Tracking multiple instances: `TrackAttribute.md`
+- Tracking multiple instances: [`[Track]`](https://github.com/apkd/Medicine/wiki/%5BTrack%5D)
 
-## Quick start
+# Quick start
 
 1) Mark the type with `[Singleton]`
 2) Make it `partial`
@@ -41,16 +41,16 @@ Notes:
 - `T.Instance` and `Find.Singleton<T>()` are basically equivalent – the generated property is for convenience.
 - The singleton can be `null` until it is registered, or after it is unregistered/destroyed.
 
-## What gets generated
+# What gets generated
 
 For a singleton type `T`, the source generator emits (simplified):
 - `public static T? Instance` that returns `Storage.Singleton<T>.Instance`
 - Registration hooks:
-  - `OnEnableINTERNAL()` registers the instance
-  - `OnDisableINTERNAL()` unregisters the instance
+    - `OnEnableINTERNAL()` registers the instance
+    - `OnDisableINTERNAL()` unregisters the instance
 - In `manual: true` mode, `RegisterInstance()` / `UnregisterInstance()` are generated instead.
 
-## Attribute parameters
+# Attribute parameters
 
 ```csharp
 [Singleton(
@@ -59,7 +59,7 @@ For a singleton type `T`, the source generator emits (simplified):
 )]
 ```
 
-### `strategy`
+## `strategy`
 
 `strategy` is a flag enum that controls conflict handling and optional behavior.
 If you omit it, the assembly default from `[MedicineSettings]` is used (default: `Replace`).
@@ -73,13 +73,13 @@ Available conflict resolution flags:
 
 Other option flags:
 - `Destroy`: destroy the losing instance (existing or incoming).
-  - It only affects `UnityEngine.Object` instances and will not destroy assets.
+    - It only affects `UnityEngine.Object` instances and will not destroy assets.
 - `AutoInstantiate`: when a singleton has no live instance, accessing it attempts to create one.
-  - `MonoBehaviour`: creates a `GameObject` named after the type, marks it `DontDestroyOnLoad`, and adds the component.
-  - `ScriptableObject`: calls `ScriptableObject.CreateInstance`.
-  - Note: the strategy flag is recorded by the generated registration path, so AutoInstantiate is primarily
-    a runtime fallback after a singleton has been registered at least once. If you need a startup instance,
-    create or register it explicitly.
+    - `MonoBehaviour`: creates a `GameObject` named after the type, marks it `DontDestroyOnLoad`, and adds the component.
+    - `ScriptableObject`: calls `ScriptableObject.CreateInstance`.
+    - Note: the strategy flag is recorded by the generated registration path, so AutoInstantiate is primarily
+      a runtime fallback after a singleton has been registered at least once. If you need a startup instance,
+      create or register it explicitly.
 
 You can combine certain flag values to customize singleton behavior. Example:
 
@@ -90,19 +90,7 @@ using static SingletonAttribute.Strategy;
 public sealed partial class GameManager : MonoBehaviour { }
 ```
 
-### Assembly-wide defaults
-
-You can set the default strategy once per assembly:
-
-```csharp
-[assembly: MedicineSettings(
-    singletonStrategy: SingletonAttribute.Strategy.Recommended
-)]
-```
-
-Per-type `strategy` values override the assembly default.
-
-### `manual`
+## `manual`
 
 When `manual: true`, the generator does not auto-register in enable/disable callbacks.
 Instead it generates:
@@ -123,8 +111,19 @@ public sealed partial class GameManager : MonoBehaviour
 Rules for manual mode:
 - Always register/unregister symmetrically.
 - Make sure exceptions do not skip `UnregisterInstance()`.
+'
+## Assembly-wide defaults
 
-## Singletons by interface
+You can set the default strategy once per assembly:
+
+```csharp
+[assembly: MedicineSettings(
+    singletonStrategy: SingletonAttribute.Strategy.Recommended
+)]
+```
+
+Per-type `strategy` values override the assembly default.
+# Singletons by interface
 
 You can put `[Singleton]` on an interface and query the active singleton instance implementing it via `Find.Singleton<IMyInterface>()`.
 
@@ -152,7 +151,7 @@ Implementation details:
 - `[Singleton]` on an interface is a marker only; the interface does not get generated members.
 - Implementing classes that are `[Singleton]` also register into the interface singleton storage.
 
-## ScriptableObject singletons
+# ScriptableObject singletons
 
 `[Singleton]` also works on `ScriptableObject`:
 
@@ -166,7 +165,7 @@ public partial class GameConfig : ScriptableObject
 
 ScriptableObjects have a slightly different `OnEnable`/`OnDisable` lifecycle than scene objects. Without domain reload, instances are registered in edit mode, and this is persisted when entering play mode.
 
-## Inheritance behavior
+# Inheritance behavior
 
 If both a base type and a derived type are marked `[Singleton]`, a derived instance registers as both:
 
@@ -187,7 +186,7 @@ public static class Example
 }
 ```
 
-## Enumerate all active singletons
+# Enumerate all active singletons
 
 Use this for debugging and tooling:
 
@@ -202,7 +201,7 @@ public static void LogAllSingletons()
 Notes:
 - Enumeration yields `(Type, UnityEngine.Object)` tuples and only returns valid, active instances.
 
-## Destroyed-object filtering
+# Destroyed-object filtering
 
 By default, Medicine treats a destroyed `UnityEngine.Object` as real `null` for singleton access.
 This avoids the "fake null" pitfalls in code that expects actual nulls (e.g., null-coalescing operators, pattern matching).
@@ -210,7 +209,7 @@ This avoids the "fake null" pitfalls in code that expects actual nulls (e.g., nu
 If you want the raw destroyed reference behavior, define:
 - `MEDICINE_DISABLE_SINGLETON_DESTROYED_FILTER`
 
-## Edit mode behavior
+# Edit mode behavior
 
 In edit mode, the singleton storage has a compatibility path that:
 - Re-scans to find any active instance (cached for one editor update for perf reasons).

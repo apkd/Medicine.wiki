@@ -7,7 +7,7 @@ Usage API:
 - `Find.AllActiveSingletons()` (enumerate all currently registered singletons)
 
 Related:
-- Tracking multiple instances: [`[Track]`](https://github.com/apkd/Medicine/wiki/%5BTrack%5D)
+- Tracking multiple instances: [`[Track]`](../%5BTrack%5D)
 
 # Quick start
 

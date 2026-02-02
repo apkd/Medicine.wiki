@@ -146,7 +146,7 @@ This is intentionally a development-time safety net; it is stripped from release
 These debug checks are intended to help you catch and fix misconfigured prefabs early,
 so that you can safely assume that non-optional references are never null.
 
-In case of references that *can* logically be null in some scenarios, you should [mark them as optional](#optional).
+In case of references that *can* logically be null in some scenarios, you should [mark them as optional](#required-vs-optional).
 
 ## Special case: `[Singleton]` and `[Track]` accessors
 

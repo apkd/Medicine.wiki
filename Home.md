@@ -35,5 +35,5 @@ Getting started
 Additional utilities
 --------------------
 - [Component enumeration](No‐alloc-component-enumeration) - non-allocating variants of the `GetComponentsX` method family
-- [`Find` API](%5BInject%5D) - combined utilities for finding object instances
+- [`Find` API](Find) - combined utilities for finding object instances
 - [`PooledList`](Pooled-lists) - efficient list pool implementation

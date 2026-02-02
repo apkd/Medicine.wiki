@@ -105,7 +105,7 @@ Notes:
 - In the editor, `[Track]` has a slower edit-mode compatibility path that attempts to keep lookups usable for editor tooling (inspector utilities, custom windows, etc.)
 
 
-## `Find.ComponentsInScene<T>(Scene scene, bool includeInactive = false)`
+## `Find.ComponentsInScene<T>`
 
 ```csharp
 ComponentsInSceneEnumerable<T> Find.ComponentsInScene<T>(Scene scene, bool includeInactive = false)
@@ -129,7 +129,7 @@ static int CountLights(Scene scene)
 }
 ```
 
-## `Find.AnyObjectByType<T>(bool includeInactive = false)`
+## `Find.AnyObjectByType<T>`
 
 ```csharp
 T? Find.AnyObjectByType<T>(bool includeInactive = false) where T : UnityEngine.Object
@@ -144,7 +144,7 @@ Equivalent intent to `Object.FindAnyObjectByType<T>()`, but with fast paths:
 3) Otherwise, fall back to Unity’s inefficient `Object.FindAnyObjectByType(...)`. Caches the result until the object is destroyed.
 
 
-## `Find.ObjectsByType<T>(bool includeInactive = false, FindObjectsSortMode sortMode = None)`
+## `Find.ObjectsByType<T>`
 
 ```csharp
 T[] Find.ObjectsByType<T>(bool includeInactive = false, FindObjectsSortMode sortMode = FindObjectsSortMode.None)

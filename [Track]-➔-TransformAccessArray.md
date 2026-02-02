@@ -5,8 +5,8 @@ Note that this feature only applies to `MonoBehaviour` types (it tracks `transfo
 
 See also:
 - Main tracking doc: [`[Track]`](%5BTrack%5D)
-- Instance indices: `TrackAttribute-IInstanceIndex.md`
-- Unmanaged arrays: `TrackAttribute-IUnmanagedData.md`
+- Instance indices: [`IInstanceIndex`](%5BTrack%5D-%E2%9E%94-IInstanceIndex)
+- Transform tracking: [`TransformAccessArray`](%5BTrack%5D-%E2%9E%94-TransformAccessArray)
 
 # Quick start
 

@@ -9,8 +9,8 @@ This is intended for Burst + Jobs friendly data that lives separately from `Mono
 
 See also:
 - Main tracking doc: [`[Track]`](%5BTrack%5D)
-- Instance indices (recommended): `IInstanceIndex.md`
-- Transform jobs: `TransformAccessArray.md`
+- Instance indices: [`IInstanceIndex`](%5BTrack%5D-%E2%9E%94-IInstanceIndex)
+- Transform tracking: [`TransformAccessArray`](%5BTrack%5D-%E2%9E%94-TransformAccessArray)
 
 # Requirements
 
@@ -162,4 +162,4 @@ With `IInstanceIndex`, each instance can:
 - Get a `ref` to its own data via `Local*` properties (generated)
 
 While you don't need it if you fully lean into jobs, this is the intended ergonomic path for hybrid OOP + data-oriented code.
-Note that [you can configure Medicine to always use `IInstanceIndex`](). 
+Note that [you can configure Medicine to always use `IInstanceIndex`](%5BTrack%5D-%E2%9E%94-IInstanceIndex#assembly-level-option-always-enable-instance-indices). 

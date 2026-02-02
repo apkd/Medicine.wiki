@@ -9,8 +9,8 @@ That index points at the same slot across every array that `[Track]` maintains f
 
 See also:
 - Main tracking doc: [`[Track]`](%5BTrack%5D)
-- Unmanaged arrays: `IUnmanagedData.md`
-- Transforms: `TransformAccessArray.md`
+- Unmanaged arrays: [`IUnmanagedData<TData>`](%5BTrack%5D-%E2%9E%94-IUnmanagedData)
+- Transform tracking: [`TransformAccessArray`](%5BTrack%5D-%E2%9E%94-TransformAccessArray)
 
 # Quick start
 

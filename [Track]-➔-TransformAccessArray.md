@@ -6,7 +6,7 @@ Note that this feature only applies to `MonoBehaviour` types (it tracks `transfo
 See also:
 - Main tracking doc: [`[Track]`](%5BTrack%5D)
 - Instance indices: [`IInstanceIndex`](%5BTrack%5D-%E2%9E%94-IInstanceIndex)
-- Transform tracking: [`TransformAccessArray`](%5BTrack%5D-%E2%9E%94-TransformAccessArray)
+- Unmanaged arrays: [`IUnmanagedData<TData>`](%5BTrack%5D-%E2%9E%94-IUnmanagedData)
 
 # Quick start
 

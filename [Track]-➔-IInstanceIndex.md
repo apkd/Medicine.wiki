@@ -100,7 +100,7 @@ If you want `InstanceIndex` on every tracked type without adding the interface e
 ```
 
 This makes the generator emit `InstanceIndex` for all `[Track]` classes in that assembly.
-Since using `IInstanceIndex` has few drawbacks, this may become the default behavior in the future.
+Since using `IInstanceIndex` has few drawbacks, `true` may become the default behavior in the future.
 
 # Performance note: unregister without searching
 

@@ -10,10 +10,10 @@ Usage API:
 - Optional instance indexing via `IInstanceIndex` (useful for aligned-arrays usage)
 
 Related pages:
-- `IInstanceIndex`
-- `IFindByID<TId>`
-- `IUnmanagedData<TData>`
-- `TransformAccessArray`
+- [`IInstanceIndex`](%5BTrack%5D-%E2%9E%94-IInstanceIndex)
+- [`IFindByID<TId>`](%5BTrack%5D-%E2%9E%94-IFindByID)
+- [`IUnmanagedData<TData>`](%5BTrack%5D-%E2%9E%94-IUnmanagedData)
+- [`TransformAccessArray`](%5BTrack%5D-%E2%9E%94-TransformAccessArray)
 
 # Quick start
 
@@ -48,7 +48,7 @@ Notes:
 # Generated API
 
 For a tracked class `T`, the source generator emits:
-- `public static TrackedInstances<T> Instances { get; }`
+- Static property: `public static TrackedInstances<T> Instances { get; }`
 - Registration hooks:
     - `OnEnableINTERNAL()` registers
     - `OnDisableINTERNAL()` unregisters
@@ -144,7 +144,10 @@ Behavior notes:
 ## `instanceIdArray`
 
 When `instanceIdArray: true` is set, the generator emits:
-- `public static NativeArray<int> InstanceIDs { get; }`
+
+```cs
+public static NativeArray<int> InstanceIDs { get; }
+```
 
 This is aligned with `Instances` (and with `TransformAccessArray` if enabled).
 
@@ -153,27 +156,30 @@ Use case: map tracked objects to IDs you can safely pass through unmanaged conte
 ## `transformAccessArray`, `transformInitialCapacity`, `transformDesiredJobCount`
 
 When `transformAccessArray: true` is used, the generator emits:
-- `public static TransformAccessArray TransformAccessArray { get; }`
+
+```cs
+public static TransformAccessArray TransformAccessArray { get; }
+```
 
 This is aligned with `Instances` and is updated with swap-back removal.
 
 Use case: parallel work on tracked object transforms using the job system.
 
-See: `TransformAccessArray.md`.
+Read more: [`TransformAccessArray`](%5BTrack%5D-%E2%9E%94-TransformAccessArray)
 
 ## Additional interfaces: `IFindByID<TId>` and `IUnmanagedData<TData>`
 
 Implementing these interfaces opts into additional features.
 
 `IFindByID<TId>` gives `T.FindByID(id)` / `T.TryFindByID(id, out var instance)` (fast dictionary lookup).
-    - `TId` is the key type you want to use (e.g., `int`).
-    - Use cases include anything requiring keyed instance lookup: item database, serialization, etc.
-    - See: `IFindByID.md`
+- `TId` is the key type you want to use (e.g., `int`).
+- Use cases include anything requiring keyed instance lookup: item database, serialization, etc.
+- Read more: [`IFindByID`](%5BTrack%5D-%E2%9E%94-IFindByID)
 
 `IUnmanagedData<TData>` is a powerful feature that attaches an unmanaged `NativeArray<TData>` aligned with instances.
-    - `TData` is the type of data you want to store. You'll usually want to define a `struct` to hold your data.
-    - Use case: Burst + job system integration.
-    - See: `IUnmanagedData.md`
+- `TData` is the type of data you want to store. You'll usually want to define a `struct` to hold your data.
+- Use case: Burst + job system integration.
+- Read more: [`IUnmanagedData<TData>`](%5BTrack%5D-%E2%9E%94-IUnmanagedData)
 
 # Important behavior
 
@@ -209,7 +215,7 @@ If you use any parallel-arrays feature (unmanaged data, transforms, instance IDs
     - `T.InstanceIDs` (if enabled)
     - `T.Unmanaged.*Array` (if enabled)
 
-See: `IInstanceIndex.md`.
+Read more: [`IInstanceIndex`](%5BTrack%5D-%E2%9E%94-IInstanceIndex).
 
 ## 4) Edit mode behavior
 

@@ -32,6 +32,13 @@ Getting started
 - [`[Track] attribute`](%5BTrack%5D) - track multiple object instances
 - [`[Inject] attribute`](%5BInject%5D) - find and cache component dependencies
 
+Advanced `[Track]` features
+--------------------------
+- [`IFindByID`](https://github.com/apkd/Medicine/wiki/%5BTrack%5D-%E2%9E%94-IFindByID) - instance lookup by ID
+- [`IInstanceIndex`](https://github.com/apkd/Medicine/wiki/%5BTrack%5D-%E2%9E%94-IInstanceIndex) - instance index access
+- [`IUnmanagedData`](https://github.com/apkd/Medicine/wiki/%5BTrack%5D-%E2%9E%94-IUnmanagedData) - "attach" unmanaged structs to each instance
+- [`TransformAccessArray`](https://github.com/apkd/Medicine/wiki/%5BTrack%5D-%E2%9E%94-TransformAccessArray) - job-compatible instance transform access
+
 Additional utilities
 --------------------
 - [Component enumeration](No‐alloc-component-enumeration) - non-allocating variants of the `GetComponentsX` method family
